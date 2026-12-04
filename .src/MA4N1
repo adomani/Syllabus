@@ -96,16 +96,18 @@ sup
 --  Week 9
 mon
   <a href="https://github.com/adomani/MA4N1_Theorem_proving_with_Lean/blob/master/MA4N1/L06_typeclasses.lean">Typeclasses</a>, mostly dealing with <code>def</code>, <code>structure</code>, <code>class</code>.
-_tentative
 tue
-  Discuss how to formalise the notion of <a href="https://en.wikipedia.org/wiki/Subnormal_subgroup">subnormal subgroups</a>.
-  Difference between <code>apply</code>, <code>refine</code>, <code>exact</code> and <code>specialize</code>.
-  <a href="https://github.com/adomani/MA4N1_Theorem_proving_with_Lean/blob/master/MA4N1/L12_pathologies.lean">Pathologies</a>, leading up to <a href="https://github.com/adomani/MA4N1_Theorem_proving_with_Lean/blob/master/MA4N1/L13_deriv_pathologies.lean">deriv-pathologies</a>. <!-- code>Classical, noncomputable, Prop, Bool</code -->
+  A second look at the <code>infoview</code>.
+  Constructing terms of <code>structure</code>s, the automatically generated <code>.mk</code>, the <code>where</code> and <code>:=</code> notations.
 sup
-  First meeting.
+  Cancelled due to illness.
+_tentative
 
 --  Week 10
 mon
+  Discuss how to formalise the notion of <a href="https://en.wikipedia.org/wiki/Subnormal_subgroup">subnormal subgroups</a>.
+  Difference between <code>apply</code>, <code>refine</code>, <code>exact</code> and <code>specialize</code>.
+  <a href="https://github.com/adomani/MA4N1_Theorem_proving_with_Lean/blob/master/MA4N1/L12_pathologies.lean">Pathologies</a>, leading up to <a href="https://github.com/adomani/MA4N1_Theorem_proving_with_Lean/blob/master/MA4N1/L13_deriv_pathologies.lean">deriv-pathologies</a>. <!-- code>Classical, noncomputable, Prop, Bool</code -->
   <a href="https://github.com/adomani/MA4N1_Theorem_proving_with_Lean/blob/master/MA4N1/L07_calculations.lean">Calculations</a>, in particular <code>conv</code> and <code>calc</code>.
 
 tue
