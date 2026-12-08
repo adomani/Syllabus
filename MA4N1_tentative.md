@@ -268,22 +268,23 @@
         <ul>
           <li>Differences between <code>abbrev</code>, <code>def</code>, <code>structure</code> from the perspective of transparency settings.</li>
           <li>The <code>exit</code> tactic and attribute.</li>
-          <li> <code>structure</code>s with <code>extends</code> or without.</li>
+          <li><code>structure</code>s with <code>extends</code> or without.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr><td>Tuesday</td>
+      <td>
+        <ul>
+          <li><code>Fintype V</code> vs <code>Fin n</code>.</li>
+          <li><code>Σ/Sigma</code>, the dependent pair.</li>
+          <li>The anonymous constructor <code>⟨...⟩</code>.</li>
+          <li>What does <code>(3 : Fin 3)</code> mean?</li>
+          <li>Formulas with and without free variables.</li>
+          <li>Type theory vs Set theory.</li>
         </ul>
       </td>
     </tr>
     <tr><td class="divider"><hr/></td><td class="divider"><hr/></td></tr>
-    <tr><td>Tuesday</td>
-      <td>
-        <ul>
-          <li><code>Coe</code>rcions, <code>gcongr</code>, general discussion on proof style and automation.  <!--a href="https://adventofcode.com/">Advent of Code</a>.</li>
-          <li>Solution to Day 2, 2023: <a href="https://github.com/adomani/advents/blob/master/Advents/AoC2023/day02_syntax.lean">syntax parsing</a> and <a href="https://github.com/adomani/advents/blob/master/Advents/AoC2023/day02.lean">running the input</a>.</li>
-          <li><a href="https://github.com/adomani/MA4N1_Theorem_proving_with_Lean/blob/master/MA4N1/L15_setoids.lean">Quotients and setoids</a>.</li>
-          <li>Algebraic and tropical geometry in <code>Mathlib</code>.</li>
-          <li>Type theory and category theory. --></li>
-        </ul>
-      </td>
-    </tr>
     <tr><td><p style="margin-bottom:0;">Thursday</p><p style="margin : 0; padding-top:0;">(support class)</p></td>
       <td>
         <ul>

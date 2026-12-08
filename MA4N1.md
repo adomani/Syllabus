@@ -268,7 +268,19 @@
         <ul>
           <li>Differences between <code>abbrev</code>, <code>def</code>, <code>structure</code> from the perspective of transparency settings.</li>
           <li>The <code>exit</code> tactic and attribute.</li>
-          <li> <code>structure</code>s with <code>extends</code> or without.</li>
+          <li><code>structure</code>s with <code>extends</code> or without.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr><td>Tuesday</td>
+      <td>
+        <ul>
+          <li><code>Fintype V</code> vs <code>Fin n</code>.</li>
+          <li><code>Σ/Sigma</code>, the dependent pair.</li>
+          <li>The anonymous constructor <code>⟨...⟩</code>.</li>
+          <li>What does <code>(3 : Fin 3)</code> mean?</li>
+          <li>Formulas with and without free variables.</li>
+          <li>Type theory vs Set theory.</li>
         </ul>
       </td>
     </tr>
