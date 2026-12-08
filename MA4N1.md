@@ -261,9 +261,20 @@
         </ul>
       </td>
     </tr>
+<!--  ##################  Week 10  ################## -->
+    <tr><th></th><th style="text-align: center">Week 10 (Dec 07-11)</th></tr>
+    <tr><td>Monday</td>
+      <td>
+        <ul>
+          <li>Differences between <code>abbrev</code>, <code>def</code>, <code>structure</code> from the perspective of transparency settings.</li>
+          <li>The <code>exit</code> tactic and attribute.</li>
+          <li> <code>structure</code>s with <code>extends</code> or without.</li>
+        </ul>
+      </td>
+    </tr>
   </tbody>
 </table>
 <p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>
 What we may be doing in the coming lectures: [tentative syllabus](MA4N1_tentative)
 <p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>
-<div style="text-align: right">Last modified: Friday, Dec 04 2026</div>
+<div style="text-align: right">Last modified: Tuesday, Dec 08 2026</div>
