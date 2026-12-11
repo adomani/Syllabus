@@ -29,6 +29,8 @@ All deadlines are on Thursdays at noon of the specified weeks.
 
 <!-- `echo 'markdown table' | column -s'|' -o'|' -t` -->
 
+The criteria that I use for assessing the final formalization, together with some simple checks that you can run on your project, are [here](faq#some-criteria-that-i-use-for-assessing-projects).
+
 You can find some ideas for what might constitute a "toy project" [here](ideas_to_develop).
 
 The Lean 4 project containing the Lean files for the lectures is [here](https://github.com/adomani/MA4N1_Theorem_proving_with_Lean).
@@ -1483,7 +1485,110 @@ Ideally, besides documenting each file with what its contents prove, also each `
 Possible reasons are: running out of time, particularly tricky formalization, not needed for the "main" part of the project, and so on.
 If you end up using some `sorry`ed results, make *really* sure that they are true even in the most trivial of cases.
 
-The previous warning also applies to and `def`inition that you may introduce:
+The previous warning also applies to any `def`inition that you may introduce:
 make really sure that it is saying *exactly* what you have in mind.
 Otherwise, you run the risk of formalizing a result that is not what you think it is!
 In fact, checking that definitions are "correct" is something for which Lean cannot help you!
+
+###  Some criteria that I use for assessing projects
+
+Since projects are very heterogeneous, the list below is neither complete nor exclusive:
+it is meant to give you an idea of what I look for in a project.
+I may also use other criteria, if they suit your project better.
+
+**Requirements.**
+
+* Every `.lean` file in the repository builds without errors from a fresh clone, after running `lake exe cache get`.
+  I build each file separately, so a file that is not imported anywhere still counts.
+  Warnings and info messages are fine (although ideally absent).
+* Once the `Mathlib` cache is downloaded, building takes at most 10 minutes on my computer
+  (I expect 1 minute to be plenty for most projects).
+* If there are errors, I may try to fix them, but they will affect the mark.
+  If an error is inside a proof, I replace the proof with `sorry` and continue the assessment.
+  If an error is in a statement or a definition, I remove it, together with everything that depends on it.
+* There is never a reason to leave an error in.
+  If you could not finish a proof, replace it with `sorry` and explain in a comment what you tried.
+  If you could not get a definition or a statement to work, nothing can depend on it: remove it, and describe your attempt in a comment or in the README.
+  Even better, ask me for help with it before the deadline!
+* I assess the last commit on the default branch before the deadline.
+
+**What I check.**
+
+* Each definition corresponds to the intended informal notion.
+* The main results correspond to their intended informal statements.
+* The main results are not vacuous: their hypotheses can be satisfied, and the definitions behave as expected on small examples (if applicable).
+* Every `sorry`ed statement is true.
+  If I cannot prove it, I at least check that I cannot find a counterexample!
+* No `sorry`ed statement is essentially a restatement of a result that you are trying to prove.
+* The documentation and comments are relevant and informative (see below).
+* The code is your own.
+  You should be able to explain any part of your code, and I may ask you to.
+  If you adapt code from elsewhere (other repositories, Zulip, ...), say where it comes from.
+  It is perfectly acceptable for some isolated lemmas that you use to come from me, Zulip, or elsewhere, as long as you document them clearly.
+  I also run some private checks for AI-generated code.
+
+Code quality is not marked directly, but good projects tend to contain good code:
+small lemmas, definitions unfolded only in the immediate vicinity of their introduction, names following a reasonable convention (not necessarily `Mathlib`'s conventions, but something useful).
+
+### Simple checks that you can run to avoid some of the issues mentioned above
+
+These checks are not required and do not guarantee a good project, but each of them catches common problems.
+
+**The project builds.**
+
+* Clone your repository into a new folder, run `lake exe cache get` and then build each `.lean` file with `lake build <module_name>`.
+  The module name of a file is its path starting from the main folder of your project, with `/` replaced by `.` and without the `.lean` extension:
+  for instance, the file `Folder/SubFolder/File.lean` is built with `lake build Folder.SubFolder.File`.
+* Optionally, you can keep the file `<project>.lean` in your main folder containing `import X`, as `X` ranges through the module names of all the `.lean` files in your project.
+  Then, a single `lake build` builds every file.
+  Note that `lake build` alone only builds the files imported there.
+* Make sure that your work is on the default branch of your repository on GitHub (usually `main` or `master`):
+  work left on other branches is not assessed.
+
+**The project builds quickly and quietly.**
+
+* Replace each `exact?`, `apply?`, `rw?` and `hint` by the suggestion that it produces (click on the `Try this:` message).
+  Otherwise, Lean repeats the search every time that it builds the file.
+* Remove stray `#check`, `#print`, `#eval` and `#reduce` commands.
+  If one of them is a useful check on a definition, then add a comment explaining what the command is doing.
+* Address the unused-variable warnings.
+  In a proof, an unused `have` can simply be deleted.
+  An unused hypothesis in a statement can usually be removed, making the result more general.
+  However, it may also be a sign that the statement does not say what you intended!
+* If you had to increase `maxHeartbeats`, try to speed up that proof.
+
+**Definitions and statements say what you mean.**
+
+* Hover over each main statement and read it back in English, without looking at your informal version.
+  Even better, ask a group member who did not write it to do this.
+* Watch out for coercion arrows `↑` and for the conventions on division and subtraction:
+  in `Mathlib`, `2 - 3 = 0` and `7 / 2 = 3` are both true identities, and `x / 0` is typically `0`.
+* If you define a new property, try to show that there are situations where it does apply and situations where it does not.
+* Degenerate cases are the main source of misformalisation: think about the empty set, `0`, `1`, the trivial group/ring/graph, ...
+* If you can, check that a main result is not vacuous by writing an `example` that applies it to a specific object satisfying all its hypotheses.
+* If you leave an `example` in, explain what it shows.
+  Converting it to a `lemma` or `theorem` is also an option.
+
+**The `sorry`s serve a documented purpose.**
+
+* Search the project for `sorry` and make sure that each one comes with a comment explaining why it is there.
+* For statements about concrete types, such as `ℕ`, `ℤ` or lists, the `plausible` tactic looks for counterexamples.
+* For each `sorry`ed statement, ask yourself: if this were proved, how much of the project would be left to do?
+* If you want to make sure that your final results do not depend on `sorry`ed statements, you can use `#print axioms <theorem_name>` on each main result: it should list only axioms among `propext`, `Classical.choice` and `Quot.sound`.
+  If the result depends on a `sorry`, then `sorryAx` appears in the list.
+  An `axiom` that you introduce counts as a `sorry`.
+  Remove the `#print axioms` lines once you are done!
+
+**The project is documented.**
+
+* List the main definitions and statements in the README, with their Lean name, their file and their informal statement.
+* Start each file with a module docstring `/-! ... -/` explaining what the file contains.
+* Give each definition and each main result a docstring `/-- ... -/`.
+* If you adapted code from somewhere else, add a comment saying where it comes from.
+
+**The code is readable.**
+
+* Delete commented-out code and abandoned attempts (a short description of what you tried is fine): git keeps them in the history, if you ever need them again.
+* If you `unfold` a definition far from where it is introduced, a lemma about that definition is probably missing.
+* If a proof is very long, almost surely you can extract some self-contained lemma that can then be used to shorten part of the proof.
+  For instance, `have`s with long derivations are good candidates for separate lemmas.

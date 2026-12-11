@@ -28,6 +28,8 @@ All deadlines are on Thursdays at noon of the specified weeks.
 
 <!-- `echo 'markdown table' | column -s'|' -o'|' -t` -->
 
+The criteria that I use for assessing the final formalization, together with some simple checks that you can run on your project, are [here](faq#some-criteria-that-i-use-for-assessing-projects).
+
 You can find some ideas for what might constitute a "toy project" [here](ideas_to_develop).
 
 The Lean 4 project containing the Lean files for the lectures is [here](https://github.com/adomani/MA4N1_Theorem_proving_with_Lean).
